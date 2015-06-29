@@ -31,8 +31,31 @@ Tạo view file `app/views/subscribem/dashboard/index.html.erb` nội dung:
 ```
 <%= link_to "Account Sign Up", sign_up_path %>
 ```
-
+# Tạo account controller 
+```
+rails g controller accounts
+```
 config/routes.rb  
 ```
 get "/sign_up", :to => "accounts#new", :as => :sign_up
 ```
+Tạo view cho  `new` action: `app/views/subscribem/accounts/new.html.erb`
+```
+<h2>Sign Up</h2>
+<%= form_for(@account) do |account| %>
+<p>
+<%= account.label :name %><br>
+<%= account.text_field :name %>
+</p>
+<%= account.submit %>
+<% end %>
+
+```
+
+ `new` action:
+```
+def new
+@account = Subscribem::Account.new
+end
+```
+ 
