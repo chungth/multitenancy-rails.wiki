@@ -58,4 +58,41 @@ def new
 @account = Subscribem::Account.new
 end
 ```
- 
+
+Tạo account model 
+ ```
+rails g model account name:string
+```
+Chạy migration
+
+ ```
+rake db:migrate 
+```
+
+Tạo route cho action create 
+```
+post "/accounts", :to => "accounts#create", :as => :accounts
+```
+action create 
+
+```
+    def create
+      account = Subscribem::Account.create(account_params)
+      flash[:success] = "Your account has been successfully created."
+      redirect_to subscribem.root_url
+    end
+```
+ Params trong Rails 4 không tự động được accept nên cần permit:
+
+```
+    private
+      def account_params
+        params.require(:account).permit(:name)
+      end
+```
+Add flash show up vào layouts cho engine:
+```
+<% flash.each do |k,v| %>
+    <div class='flash <%= k %>'><%= v %></div>
+<% end %>
+```
