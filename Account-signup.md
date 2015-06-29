@@ -13,5 +13,26 @@ feature "Accounts" do
     expect(page).to have_content(success_message)
     end
 end
+``` 
+# Tạo Dashboard controller
+
+Config root in  `config/routes.rb`
+
 ```
- 
+Subscribem::Engine.routes.draw do
+  root "dashboard#index"
+end 
+```
+Generate:
+```
+rails g controller dashboard
+```
+Tạo view file `app/views/subscribem/dashboard/index.html.erb` nội dung: 
+```
+<%= link_to "Account Sign Up", sign_up_path %>
+```
+
+config/routes.rb  
+```
+get "/sign_up", :to => "accounts#new", :as => :sign_up
+```
