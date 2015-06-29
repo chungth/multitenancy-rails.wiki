@@ -18,7 +18,7 @@ Gem::Specification.new do |s|
   s.name        = "subscribem"
   s.version     = Subscribem::VERSION
   s.authors     = ["Chung Tran"]
-  s.email       = ["huychungtran@gmail.com"]
+  s.email       = ["***@gmail.com"]
   s.homepage    = "TODO"
   s.summary     = "TODO: Summary of Subscribem."
   s.description = "TODO: Description of Subscribem."
@@ -34,3 +34,38 @@ Gem::Specification.new do |s|
 
 end
 ```
+Cài Rspec 
+```
+rails g rspec:install
+```
+Sau khi rspec được cài đặt, trong file  `spec/rails_helper` cần sửa lại config trỏ về dummy app. 
+```
+require File.expand_path("../../config/environment", __FILE__)
+↓
+require File.expand_path("../dummy/config/environment", __FILE__)
+```
+
+ Đổi lại đường dẫn cho  `spec/support`, chuyển từ folder của App sang folder cùng thư mục với `rails_helper.rb` 
+```
+Dir[Rails.root.join("spec/support/**/*.rb")].each { |f| require f }
+↓
+Dir[File.dirname(__FILE__) + "/support/**/*.rb"].each {|f| require f}
+```
+Thêm require cho Capybara:
+ ```
+require 'capybara/rspec'
+```
+
+Chỉ định Engine dùng duy nhất Rspec . Sửa file `lib/subscribem/engine.rb`
+```
+module Subscribem
+  class Engine < ::Rails::Engine
+    isolate_namespace Subscribem
+    config.generators do |g|
+      g.test_framework :rspec, :view_specs => false
+    end
+  end
+end
+```
+Khi generate Controller,model hay helper, thay vì generate unitTest Rails sẽ generate Rspec.
+
